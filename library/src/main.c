@@ -9,12 +9,13 @@
 int main(int argc, char **argv){
     uint8_t raw[] = {
         0x0B, 0x02, 0x01, 0x01, 0x00, 0x0F, 0x0B, 0xAB, 0xCD, 0x42, 0x01, 0x02,
-        0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E,
+        0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0xD8, 0x50, 0x0D, 0x0E,
     };
     uint8_t *data;
     PUS_header_s header = {0};
     if(PUS_from_raw(raw, sizeof(raw), &header, (void *)&data)){
         printf("NOK\n");
+        printf("Error code %d\n", PUS_errcode);
     }else{
         printf("OK\n");
         printf("Version num : 0x%X\n", header.prim.version_number);
@@ -23,7 +24,6 @@ int main(int argc, char **argv){
         printf("APID        : 0x%X\n", header.prim.APID);
         printf("Seq flags   : 0x%X\n", header.prim.sequence_flags);
         printf("Seq count   : 0x%X\n", header.prim.sequence_count);
-        printf("CRC         : 0x%X\n", header.crc);
         printf("Data len    : 0x%X\n", header.data_len);
         
         if(header.prim.packet_type == PUS_TC){

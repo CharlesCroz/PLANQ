@@ -7,6 +7,17 @@
 #define PUS_TC 1
 #define PUS_TM 0
 
+typedef enum PUS_errcode_e {
+    UNDEF,
+    ARG_ERROR,
+    BAD_LEN,
+    BAD_SP_VERSION,
+    BAD_PUS_VERSION,
+    BAD_CRC,
+} PUS_errcode_e;
+
+extern PUS_errcode_e PUS_errcode; 
+
 typedef struct primary_header_s {
     uint16_t version_number : 3;
     uint16_t packet_type : 1;
@@ -44,9 +55,9 @@ typedef struct PUS_header_s {
         TM_header_s TM;
     };
     uint32_t data_len;
-    crc_t crc;
 } PUS_header_s;
 
 int PUS_from_raw(void *raw, int raw_length, PUS_header_s *PUS_metadata, void **data);
+
 
 #endif // PLANQ_PACKETS
