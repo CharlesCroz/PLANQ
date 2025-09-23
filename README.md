@@ -1,2 +1,2 @@
 # PLANQUE
-PUS Library : A new Quest
+PUS Library : A New Quest
