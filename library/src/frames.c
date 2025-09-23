@@ -1,6 +1,5 @@
 #include "frames.h"
 #include "crc.h"
-#include <stdio.h>
 #include <string.h>
 
 PUS_errcode_e PUS_errcode;
@@ -39,7 +38,7 @@ int PUS_from_raw(void *raw,
         return -1;
     }
     
-    if(crc16(&((uint8_t *)raw)[sizeof(primary_header_s)], PUS_metadata->prim.packet_data_length) != 0){
+    if(crc16(&((uint8_t *)raw)[sizeof(primary_header_s)], PUS_metadata->prim.packet_data_length, 0xFFFF) != 0){
         PUS_errcode = BAD_CRC;
         return -1;
     }

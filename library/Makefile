@@ -1,6 +1,6 @@
 ##################
 # General options
-TARGET = PLANQ
+TARGET = planque
 
 ###########################
 # Sources and objects
@@ -23,7 +23,7 @@ all: $(TARGET)
 run: $(TARGET)
 	./$(TARGET)
 
-$(TARGET):$(C_OBJS)
+$(TARGET): $(C_OBJS) $(C_HDRS)
 	$(CC) $(CFLAGS) $^ -o $(TARGET)
 
 $(OBJ)/%.o:$(SRC)/%.c

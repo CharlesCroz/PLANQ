@@ -1,6 +1,6 @@
 #include "crc.h"
 
-uint16_t crc16_opt(const uint8_t *data, uint32_t data_len, struct crc16_opt_param_s crc16_opt_param){
+uint16_t crc16(const uint8_t *data, uint32_t data_len, uint16_t seed){
     static const uint16_t table[] = {
         0x0000, 0x1021, 0x2042, 0x3063, 0x4084, 0x50A5, 0x60C6, 0x70E7,
         0x8108, 0x9129, 0xA14A, 0xB16B, 0xC18C, 0xD1AD, 0xE1CE, 0xF1EF,
@@ -36,9 +36,8 @@ uint16_t crc16_opt(const uint8_t *data, uint32_t data_len, struct crc16_opt_para
         0x6E17, 0x7E36, 0x4E55, 0x5E74, 0x2E93, 0x3EB2, 0x0ED1, 0x1EF0
     };
 
-    uint16_t res = crc16_opt_param.seed;
     while(data_len--)
-        res = (res << 8) ^ table[(res >> 8) ^ *(data++)];
+        seed = (seed << 8) ^ table[(seed >> 8) ^ *(data++)];
     
-    return res;
+    return seed;
 }
