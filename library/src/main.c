@@ -76,9 +76,10 @@ int main(int argc, char **argv){
             printf("\n");
         }
         printf("======= Data =======\n");
+        printf("         _0 _1 _2 _3 _4 _5 _6 _7   _8 _9 _A _B _C _D _E _F\n");
         for(int i = 0; i < header.data_len; i++){
-            if(i % 8 == 0) printf("%s[0x%04X] ", i?"\n":"", i);
-            printf("%02X ", data[i]);
+            if(i % 16 == 0) printf("%s[0x%03X_] ", i?"\n":"", i >> 4);
+            printf("%s%02X ", (i % 16 == 8 ? "  ":""), data[i]);
         }
         printf("\n");
     }

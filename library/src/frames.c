@@ -15,7 +15,7 @@ int PUS_from_raw(void *raw,
                  void **data)
 {
     /* Sanity */
-    if(raw == NULL || raw_length < sizeof(primary_header_s) || PUS_metadata == NULL){
+    if(raw == NULL || raw_length < sizeof(PUS_primary_header_s) || PUS_metadata == NULL){
         PUS_errcode = ARG_ERROR;
         return -1;
     }
@@ -33,19 +33,19 @@ int PUS_from_raw(void *raw,
                                               + 1;
 
     /* Space packet health check */
-    if(raw_length < sizeof(primary_header_s) + PUS_metadata->prim.packet_data_length){
+    if(raw_length < sizeof(PUS_primary_header_s) + PUS_metadata->prim.packet_data_length){
         PUS_errcode = BAD_LEN;
         return -1;
     }
     
-    if(crc16(&((uint8_t *)raw)[sizeof(primary_header_s)], PUS_metadata->prim.packet_data_length, 0xFFFF) != 0){
+    if(crc16(&((uint8_t *)raw)[sizeof(PUS_primary_header_s)], PUS_metadata->prim.packet_data_length, 0xFFFF) != 0){
         PUS_errcode = BAD_CRC;
         return -1;
     }
     
     /* TC */
     if(PUS_metadata->prim.packet_type == PUS_TC){
-        if(raw_length < sizeof(primary_header_s) + sizeof(TC_header_s) + sizeof(crc_t)){
+        if(raw_length < sizeof(PUS_primary_header_s) + sizeof(PUS_TC_header_s) + sizeof(PUS_crc_t)){
             PUS_errcode = BAD_LEN;
             return -1;
         }
@@ -56,14 +56,14 @@ int PUS_from_raw(void *raw,
         PUS_metadata->TC.service_subtype = __extract(raw, 8, 0b11111111, 0);
         PUS_metadata->TC.source_ID       = __extract(raw, 9, 0b11111111, 0);
 
-        PUS_metadata->data_len = PUS_metadata->prim.packet_data_length - sizeof(TC_header_s) - sizeof(crc_t);
+        PUS_metadata->data_len = PUS_metadata->prim.packet_data_length - sizeof(PUS_TC_header_s) - sizeof(PUS_crc_t);
         
         if(data != NULL)
-            *data = &((uint8_t *)raw)[sizeof(primary_header_s) + sizeof(TC_header_s)];
+            *data = &((uint8_t *)raw)[sizeof(PUS_primary_header_s) + sizeof(PUS_TC_header_s)];
     }
     /* TM */
     else if(PUS_metadata->prim.packet_type == PUS_TM){
-        if(raw_length < sizeof(primary_header_s) + sizeof(TM_header_s) + sizeof(crc_t)){
+        if(raw_length < sizeof(PUS_primary_header_s) + sizeof(PUS_TM_header_s) + sizeof(PUS_crc_t)){
             PUS_errcode = BAD_LEN;
             return -1;
         }
@@ -75,10 +75,10 @@ int PUS_from_raw(void *raw,
         PUS_metadata->TM.destination_ID        = __extract(raw, 9, 0b11111111, 0);
         memcpy(&PUS_metadata->TM.time[0], &((uint8_t *)raw)[10], sizeof(PUS_metadata->TM.time));
 
-        PUS_metadata->data_len = PUS_metadata->prim.packet_data_length - sizeof(TM_header_s) - sizeof(crc_t);
+        PUS_metadata->data_len = PUS_metadata->prim.packet_data_length - sizeof(PUS_TM_header_s) - sizeof(PUS_crc_t);
         
         if(data != NULL)
-            *data = &((uint8_t *)raw)[sizeof(primary_header_s) + sizeof(TM_header_s)];
+            *data = &((uint8_t *)raw)[sizeof(PUS_primary_header_s) + sizeof(PUS_TM_header_s)];
     }
     
     return 0;
